@@ -16,7 +16,7 @@ Site maintainers should review:
 - Whether the example `examples/clifton.toml` matches local public guidance.
 - Whether key creation should remain disabled by default.
 - Whether site-specific profiles should live in this repo or in local documentation.
-- Whether Apache-2.0 is acceptable for local contribution and reuse.
+- Whether the MIT licence is acceptable for local contribution and reuse.
 
 ## Suggested Repository Scope
 

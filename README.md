@@ -18,7 +18,7 @@ controller host -> auth adapter -> SSH/rsync -> Slurm cluster -> artifact pullba
 - Submits Slurm jobs through `sbatch`.
 - Watches status with `squeue` and `sacct`.
 - Pulls artifacts back with `rsync --partial`.
-- Creates and verifies SHA-256 manifests for returned evidence or result bundles.
+- Creates and verifies SHA-256 manifests for returned output files.
 - Writes local receipts for doctor checks and job submissions.
 
 ## What It Deliberately Leaves Out
@@ -27,7 +27,23 @@ This repository deliberately avoids application-specific workflows, credentials,
 
 Keep those details in your own project repository or deployment automation. `slurm-bridge` should stay small enough for cluster administrators and research software engineers to audit quickly.
 
-## Install For Development
+## Requirements
+
+- Python 3.11 or newer.
+- `ssh` for remote commands.
+- `rsync` for file transfer.
+- A configured SSH alias or hostname for the Slurm login node.
+- `clifton`, only if your site uses Clifton-managed SSH certificates.
+
+## Install
+
+Install directly from GitHub:
+
+```bash
+python -m pip install git+https://github.com/andystorrs/slurm-bridge.git
+```
+
+Or install for local development:
 
 ```bash
 python -m venv .venv
@@ -51,6 +67,8 @@ Copy one of the example configs:
 cp examples/generic.toml bridge.toml
 ```
 
+Edit `bridge.toml` so `host` and `remote_root` match your Slurm login node and working directory.
+
 Check your local and remote setup:
 
 ```bash
@@ -64,16 +82,16 @@ slurm-bridge manifest outputs --output outputs/manifest.json
 slurm-bridge verify outputs outputs/manifest.json
 ```
 
-Sync a local directory to the cluster:
+Sync the example Slurm script to the cluster:
 
 ```bash
-slurm-bridge sync --config bridge.toml ./work/ '$SCRATCH/slurm-bridge/work/'
+slurm-bridge sync --config bridge.toml examples/ '$SCRATCH/slurm-bridge/'
 ```
 
-Submit a Slurm script that already exists on the remote cluster:
+Submit the script from the configured remote working directory:
 
 ```bash
-slurm-bridge submit --config bridge.toml examples/hello_slurm.sbatch
+slurm-bridge submit --config bridge.toml hello_slurm.sbatch
 ```
 
 Check a job:
@@ -85,7 +103,7 @@ slurm-bridge status --config bridge.toml 1234567
 Pull artifacts back:
 
 ```bash
-slurm-bridge pull --config bridge.toml '$SCRATCH/slurm-bridge/runs/run-001/' ./runs/run-001/
+slurm-bridge pull --config bridge.toml '$SCRATCH/slurm-bridge/slurm-bridge-hello-1234567.out' ./runs/
 ```
 
 ## Clifton Authentication
@@ -115,6 +133,12 @@ Checksums prove that files match the recorded manifest. They do not prove who pr
 
 - `docs/DESIGN_NOTES.md` explains the project scope and design choices.
 - `docs/SITE_ADOPTION.md` gives maintainers a short review checklist.
+- `CONTRIBUTING.md` explains the preferred contribution scope.
+- `SECURITY.md` gives basic reporting and operator guidance.
+
+## License
+
+`slurm-bridge` is released under the MIT License.
 
 ## Status
 
