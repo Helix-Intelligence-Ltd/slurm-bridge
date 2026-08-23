@@ -2,7 +2,7 @@
 
 `slurm-bridge` is a small, provider-neutral command line bridge for using a persistent controller machine with an SSH-accessible Slurm cluster.
 
-It was extracted from a Hetzner-to-Isambard operational bridge, but Hetzner is not special here. The controller can be a workstation, university login box, cloud VM, CI runner, or any Linux host that can run `ssh` and `rsync`.
+The controller can be a workstation, university login box, cloud VM, CI runner, or any Linux host that can run `ssh` and `rsync`.
 
 The useful idea is:
 
@@ -13,7 +13,7 @@ controller host -> auth adapter -> SSH/rsync -> Slurm cluster -> artifact pullba
 ## What It Does
 
 - Checks local SSH/rsync tooling and remote Slurm availability.
-- Supports Clifton certificate auth as a first-class adapter for Isambard-style access.
+- Supports Clifton certificate auth as a first-class adapter for sites that use short-lived SSH certificates.
 - Syncs files to a remote working directory without deleting remote data.
 - Submits Slurm jobs through `sbatch`.
 - Watches status with `squeue` and `sacct`.
@@ -23,9 +23,9 @@ controller host -> auth adapter -> SSH/rsync -> Slurm cluster -> artifact pullba
 
 ## What It Deliberately Leaves Out
 
-This repository does not include any Aureon production API logic, tenant catalogue code, pgvector import code, governance gate evaluation logic, credentials, hard-coded account names, real evidence bundles, or project-specific paths.
+This repository deliberately avoids application-specific workflows, credentials, site-private account details, and hard-coded project paths.
 
-Those pieces were valuable in the source system, but they would make this less useful as a community tool.
+Keep those details in your own project repository or deployment automation. `slurm-bridge` should stay small enough for cluster administrators and research software engineers to audit quickly.
 
 ## Install For Development
 
@@ -88,12 +88,12 @@ Pull artifacts back:
 slurm-bridge pull --config bridge.toml '$SCRATCH/slurm-bridge/runs/run-001/' ./runs/run-001/
 ```
 
-## Clifton / Isambard
+## Clifton Authentication
 
-For Isambard-style Clifton authentication, start from:
+For clusters that use Clifton-managed SSH certificates, start from:
 
 ```bash
-cp examples/isambard-clifton.toml bridge.toml
+cp examples/clifton.toml bridge.toml
 ```
 
 Then authenticate:
@@ -111,6 +111,12 @@ The Clifton adapter can optionally create an Ed25519 key if `create_key = true` 
 
 Checksums prove that files match the recorded manifest. They do not prove who produced the files. A future release may add signed manifests through Sigstore, SSH signing, or in-toto statements.
 
+## Documentation
+
+- `docs/DESIGN_NOTES.md` explains the project scope and design choices.
+- `docs/SITE_ADOPTION.md` gives maintainers a short review checklist.
+- `docs/ROADMAP.md` outlines possible next steps.
+
 ## Status
 
-This is a clean extraction and starter repository, not a polished public release yet. Before handing it to Bristol/Isambard, review `docs/EXTRACTION_NOTES.md` and replace the example host/account placeholders with site-approved guidance.
+This is an early public alpha. It is ready for local testing and site review, but it should be exercised on a non-production Slurm account before being adopted for regular workloads.

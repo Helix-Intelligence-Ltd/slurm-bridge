@@ -12,7 +12,7 @@ license = { text = "Apache-2.0" }
 authors = [
   { name = "slurm-bridge contributors" }
 ]
-keywords = ["slurm", "hpc", "ssh", "rsync", "isambard", "clifton"]
+keywords = ["slurm", "hpc", "ssh", "rsync", "clifton"]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Environment :: Console",

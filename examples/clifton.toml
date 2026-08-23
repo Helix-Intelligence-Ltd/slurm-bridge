@@ -1,13 +1,13 @@
 [cluster]
-name = "isambard"
-host = "u6ml.aip2.isambard"
+name = "example-clifton-cluster"
+host = "my-clifton-slurm-alias.example.edu"
 remote_root = "$SCRATCHDIR/slurm-bridge"
 scheduler = "slurm"
 
 [auth]
 kind = "clifton"
-identity = "~/.ssh/id_ed25519_isambard_slurm_bridge"
-identity_comment = "slurm-bridge-isambard"
+identity = "~/.ssh/id_ed25519_slurm_bridge"
+identity_comment = "slurm-bridge"
 create_key = false
 open_browser = false
 show_qr = true

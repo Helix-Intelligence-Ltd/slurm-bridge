@@ -21,5 +21,5 @@
 
 - Signed manifests.
 - in-toto or Sigstore evidence mode.
-- Optional site profiles for Isambard and other Slurm clusters.
+- Optional site profiles for Clifton-backed and standard SSH Slurm clusters.
 - Remote integration test harness.
