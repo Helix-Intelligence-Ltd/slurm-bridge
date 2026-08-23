@@ -115,7 +115,6 @@ Checksums prove that files match the recorded manifest. They do not prove who pr
 
 - `docs/DESIGN_NOTES.md` explains the project scope and design choices.
 - `docs/SITE_ADOPTION.md` gives maintainers a short review checklist.
-- `docs/ROADMAP.md` outlines possible next steps.
 
 ## Status
 
