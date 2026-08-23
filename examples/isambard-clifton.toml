@@ -1,0 +1,26 @@
+[cluster]
+name = "isambard"
+host = "u6ml.aip2.isambard"
+remote_root = "$SCRATCHDIR/slurm-bridge"
+scheduler = "slurm"
+
+[auth]
+kind = "clifton"
+identity = "~/.ssh/id_ed25519_isambard_slurm_bridge"
+identity_comment = "slurm-bridge-isambard"
+create_key = false
+open_browser = false
+show_qr = true
+write_config = true
+
+[transport]
+ssh_options = [
+  "-o", "BatchMode=yes",
+  "-o", "ConnectTimeout=20",
+  "-o", "ServerAliveInterval=10",
+  "-o", "ServerAliveCountMax=2",
+]
+rsync_options = ["-az", "--partial"]
+
+[bridge]
+receipts_dir = ".slurm-bridge/receipts"

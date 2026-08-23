@@ -1,0 +1,20 @@
+[cluster]
+name = "example-cluster"
+host = "my-slurm-login.example.edu"
+remote_root = "$SCRATCH/slurm-bridge"
+scheduler = "slurm"
+
+[auth]
+kind = "ssh"
+
+[transport]
+ssh_options = [
+  "-o", "BatchMode=yes",
+  "-o", "ConnectTimeout=20",
+  "-o", "ServerAliveInterval=10",
+  "-o", "ServerAliveCountMax=2",
+]
+rsync_options = ["-az", "--partial"]
+
+[bridge]
+receipts_dir = ".slurm-bridge/receipts"
