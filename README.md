@@ -1,15 +1,42 @@
 # slurm-bridge
 
-`slurm-bridge` is a small, provider-neutral command line bridge for using a persistent controller machine with an SSH-accessible Slurm cluster.
+`slurm-bridge` is a provider-neutral command line bridge for SSH-accessible Slurm clusters.
 
-The controller can be a workstation, university login box, cloud VM, CI runner, or any Linux host that can run `ssh` and `rsync`.
+It provides one small CLI for the common controller-to-cluster tasks around a Slurm job:
+
+- check SSH access and remote Slurm tooling,
+- transfer files with `rsync`,
+- submit jobs with `sbatch`,
+- query jobs with `squeue` and `sacct`,
+- pull outputs back,
+- write local receipts,
+- create and verify SHA-256 manifests.
+
+The controller can be any machine that is allowed to reach the cluster login node over SSH: a workstation, lab server, cloud VM, CI runner, or shared automation host. Slurm still schedules the work, and the cluster login node remains the entry point.
 
 `slurm-bridge` is developed by Andy Storrs and Helix Intelligence Ltd.
 
-The useful idea is:
 
 ```text
-controller host -> auth adapter -> SSH/rsync -> Slurm cluster -> artifact pullback + receipt
+controller host -> auth adapter -> SSH/rsync -> Slurm cluster -> output pullback + receipt
+```
+
+## Basic Flow
+
+Copy an example config and set the cluster login host and remote working directory:
+
+```bash
+cp examples/generic.toml bridge.toml
+```
+
+Then use the same config for checking access, transferring files, submitting work, checking status, and pulling outputs back:
+
+```bash
+slurm-bridge doctor --config bridge.toml --receipt
+slurm-bridge sync --config bridge.toml examples/ '$SCRATCH/slurm-bridge/'
+slurm-bridge submit --config bridge.toml hello_slurm.sbatch
+slurm-bridge status --config bridge.toml 1234567
+slurm-bridge pull --config bridge.toml '$SCRATCH/slurm-bridge/slurm-bridge-hello-1234567.out' ./runs/
 ```
 
 ## What It Does
@@ -19,11 +46,11 @@ controller host -> auth adapter -> SSH/rsync -> Slurm cluster -> artifact pullba
 - Syncs files to a remote working directory without deleting remote data.
 - Submits Slurm jobs through `sbatch`.
 - Watches status with `squeue` and `sacct`.
-- Pulls artifacts back with `rsync --partial`.
+- Pulls outputs back with `rsync --partial`.
 - Creates and verifies SHA-256 manifests for returned output files.
 - Writes local receipts for doctor checks and job submissions.
 
-## What It Deliberately Leaves Out
+## What It Is Not
 
 This repository deliberately avoids application-specific workflows, credentials, site-private account details, and hard-coded project paths.
 
@@ -61,52 +88,19 @@ py -m venv .venv
 py -m pip install -e .
 ```
 
-## Quick Start
+## Basic Commands
 
-Copy one of the example configs:
+All commands use the same `bridge.toml` config, so the login host, remote working directory, auth mode, and transfer options stay in one place.
 
-```bash
-cp examples/generic.toml bridge.toml
-```
-
-Edit `bridge.toml` so `host` and `remote_root` match your Slurm login node and working directory.
-
-Check your local and remote setup:
-
-```bash
-slurm-bridge doctor --config bridge.toml --receipt
-```
-
-Create a manifest for a local directory:
-
-```bash
-slurm-bridge manifest outputs --output outputs/manifest.json
-slurm-bridge verify outputs outputs/manifest.json
-```
-
-Sync the example Slurm script to the cluster:
-
-```bash
-slurm-bridge sync --config bridge.toml examples/ '$SCRATCH/slurm-bridge/'
-```
-
-Submit the script from the configured remote working directory:
-
-```bash
-slurm-bridge submit --config bridge.toml hello_slurm.sbatch
-```
-
-Check a job:
-
-```bash
-slurm-bridge status --config bridge.toml 1234567
-```
-
-Pull artifacts back:
-
-```bash
-slurm-bridge pull --config bridge.toml '$SCRATCH/slurm-bridge/slurm-bridge-hello-1234567.out' ./runs/
-```
+| Command | Purpose |
+| --- | --- |
+| `slurm-bridge doctor --config bridge.toml --receipt` | Check local tools, SSH access, and remote Slurm commands. |
+| `slurm-bridge sync --config bridge.toml LOCAL REMOTE` | Copy a local file or directory to the cluster with `rsync --partial`. |
+| `slurm-bridge submit --config bridge.toml SCRIPT` | Submit a remote Slurm script from the configured working directory. |
+| `slurm-bridge status --config bridge.toml JOB_ID` | Query `squeue` and `sacct` for a job. |
+| `slurm-bridge pull --config bridge.toml REMOTE LOCAL` | Pull outputs back from the cluster. |
+| `slurm-bridge manifest DIR --output manifest.json` | Record SHA-256 hashes for a local output directory. |
+| `slurm-bridge verify DIR manifest.json` | Verify a directory against a recorded manifest. |
 
 ## Clifton Authentication
 
