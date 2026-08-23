@@ -5,12 +5,13 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "slurm-bridge"
 version = "0.1.0"
-description = "Provider-neutral SSH bridge for submitting, monitoring, and retrieving verified artifacts from Slurm clusters."
+description = "Provider-neutral SSH bridge for Slurm clusters, developed by Andy Storrs and Helix Intelligence Ltd."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [
-  { name = "slurm-bridge contributors" }
+  { name = "Andy Storrs" },
+  { name = "Helix Intelligence Ltd" }
 ]
 keywords = ["slurm", "hpc", "ssh", "rsync", "clifton"]
 classifiers = [
@@ -26,6 +27,10 @@ classifiers = [
   "Topic :: System :: Distributed Computing",
 ]
 dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/andystorrs/slurm-bridge"
+Repository = "https://github.com/andystorrs/slurm-bridge"
 
 [project.scripts]
 slurm-bridge = "slurm_bridge.cli:main"

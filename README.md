@@ -4,6 +4,8 @@
 
 The controller can be a workstation, university login box, cloud VM, CI runner, or any Linux host that can run `ssh` and `rsync`.
 
+`slurm-bridge` is developed by Andy Storrs and Helix Intelligence Ltd.
+
 The useful idea is:
 
 ```text
@@ -139,6 +141,8 @@ Checksums prove that files match the recorded manifest. They do not prove who pr
 ## License
 
 `slurm-bridge` is released under the MIT License.
+
+Copyright (c) 2026 Helix Intelligence Ltd.
 
 ## Status
 
