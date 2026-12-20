@@ -69,7 +69,7 @@ Keep those details in your own project repository or deployment automation. `slu
 Install directly from GitHub:
 
 ```bash
-python -m pip install git+https://github.com/andystorrs/slurm-bridge.git
+python -m pip install git+https://github.com/Helix-Intelligence-Ltd/slurm-bridge.git
 ```
 
 Or install for local development:

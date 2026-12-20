@@ -29,8 +29,8 @@ classifiers = [
 dependencies = []
 
 [project.urls]
-Homepage = "https://github.com/andystorrs/slurm-bridge"
-Repository = "https://github.com/andystorrs/slurm-bridge"
+Homepage = "https://github.com/Helix-Intelligence-Ltd/slurm-bridge"
+Repository = "https://github.com/Helix-Intelligence-Ltd/slurm-bridge"
 
 [project.scripts]
 slurm-bridge = "slurm_bridge.cli:main"
